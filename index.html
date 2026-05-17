@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<!-- saved from url=(0094)file:///C:/Users/vicky/Downloads/%E6%94%A4%E9%82%84%E8%A1%A8%E8%A8%88%E7%AE%97%E5%99%A8_3.html -->
+<html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>放款本息攤還計算器 — 上海商業儲蓄銀行</title>
+<link rel="stylesheet" href="./index_files/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface-2: #f0f0f2;
+    --border: rgba(0,0,0,0.10);
+    --border-md: rgba(0,0,0,0.18);
+    --text: #1a1a1a;
+    --text-2: #5a5a6a;
+    --text-3: #9090a0;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --blue: #185FA5;
+    --blue-bg: #E6F1FB;
+    --blue-mid: #378ADD;
+    --blue-dk: #0C447C;
+    --teal: #0F6E56;
+    --teal-bg: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --teal-dk: #085041;
+    --amber: #BA7517;
+    --amber-bg: #FAEEDA;
+    --amber-mid: #EF9F27;
+    --amber-dk: #633806;
+    --gray-bg: #F1EFE8;
+    --gray-dk: #444441;
+    --font-mono: 'Menlo', 'Consolas', 'Liberation Mono', monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113;
+      --surface: #1e1e22;
+      --surface-2: #28282e;
+      --border: rgba(255,255,255,0.10);
+      --border-md: rgba(255,255,255,0.18);
+      --text: #f0f0f0;
+      --text-2: #a0a0b0;
+      --text-3: #606070;
+      --blue: #5ba3e8;
+      --blue-bg: #0d2a44;
+      --blue-mid: #378ADD;
+      --blue-dk: #85B7EB;
+      --teal: #2ecfa0;
+      --teal-bg: #083024;
+      --teal-mid: #1D9E75;
+      --teal-dk: #5DCAA5;
+      --amber: #f0b040;
+      --amber-bg: #2d1e00;
+      --amber-mid: #EF9F27;
+      --amber-dk: #FAC775;
+      --gray-bg: #2a2a28;
+      --gray-dk: #c8c8c0;
+    }
+  }
+
+  body {
+    font-family: -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  /* ── TOP NAV ── */
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 0.5px solid var(--border-md);
+  }
+  .nav-bank { font-size: 15px; font-weight: 600; letter-spacing: .14em; color: var(--blue); }
+  .nav-branch { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .nav-title { font-size: 13px; color: var(--text-2); letter-spacing: .04em; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 12px;
+  }
+  .sec-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-title i { font-size: 15px; }
+
+  /* ── GRID ── */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }
+
+  /* ── FORM ── */
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; color: var(--text-2); }
+  .field input, .field select {
+    width: 100%;
+    font-size: 13px;
+    padding: 7px 10px;
+    border: 0.5px solid var(--border-md);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--blue-mid); }
+
+  /* ── GROUP BLOCKS ── */
+  .group-block {
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 10px;
+  }
+  .group-block:last-of-type { margin-bottom: 0; }
+  .group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .group-label { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    font-size: 11px; font-weight: 700;
+  }
+  .b1 { background: var(--blue-bg); color: var(--blue-dk); }
+  .b2 { background: var(--teal-bg); color: var(--teal-dk); }
+  .b3 { background: var(--amber-bg); color: var(--amber-dk); }
+  .pct-display {
+    font-size: 11px; padding: 3px 10px;
+    border-radius: var(--radius-md); font-weight: 600;
+  }
+  .pct-full  { background: var(--teal-bg);  color: var(--teal-dk); }
+  .pct-part  { background: var(--blue-bg);  color: var(--blue-dk); }
+  .sub-label {
+    font-size: 11px; color: var(--text-3); margin: 8px 0 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .sub-label::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+
+  /* ── GROUP TOGGLE BUTTONS ── */
+  .grp-btns { display: flex; gap: 6px; }
+  .grp-btn {
+    font-size: 12px; padding: 4px 14px;
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-md);
+    cursor: pointer;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-weight: 500;
+    transition: background .12s, color .12s;
+  }
+  .grp-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+  /* ── RUN BUTTON ── */
+  .btn-run {
+    width: 100%; padding: 11px;
+    font-size: 13px; font-weight: 600;
+    background: var(--text); color: var(--surface);
+    border: none; border-radius: var(--radius-md);
+    cursor: pointer; margin-top: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    transition: opacity .15s;
+  }
+  .btn-run:hover { opacity: .85; }
+  .btn-run i { font-size: 16px; }
+
+  /* ── LETTER HEAD ── */
+  .letter-head {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin: 20px 0 12px;
+  }
+  .lh-bank   { font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--text-2); margin-bottom: 2px; }
+  .lh-branch { font-size: 12px; color: var(--text-3); margin-bottom: 1rem; }
+  .lh-to     { font-size: 24px; font-weight: 600; color: var(--text); margin-bottom: .2rem; }
+  .lh-sub    { font-size: 13px; color: var(--text-2); margin-bottom: 1rem; }
+  .lh-rule   { height: 0.5px; background: var(--border); margin: .8rem 0; }
+  .lh-notice { font-size: 13px; color: var(--text); line-height: 1.9; }
+  .lh-notice b { font-weight: 600; }
+  .pills     { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .75rem; }
+  .pill {
+    padding: 7px 13px; border-radius: var(--radius-md);
+    font-size: 12px; border: 0.5px solid;
+  }
+  .pill-blue  { background: var(--blue-bg);  border-color: var(--blue-mid);  color: var(--blue-dk); }
+  .pill-teal  { background: var(--teal-bg);  border-color: var(--teal-mid);  color: var(--teal-dk); }
+  .pill-amber { background: var(--amber-bg); border-color: var(--amber-mid); color: var(--amber-dk); }
+  .pill-gray  { background: var(--surface-2); border-color: var(--border-md); color: var(--text-2); }
+  .pill .pl { font-size: 11px; opacity: .75; }
+  .pill .pv { font-size: 13px; font-weight: 600; }
+
+  /* ── METRICS ── */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .metric { background: var(--surface-2); border-radius: var(--radius-md); padding: .9rem 1rem; }
+  .metric .m-label { font-size: 11px; color: var(--text-2); margin-bottom: 4px; }
+  .metric .m-val   { font-size: 18px; font-weight: 600; color: var(--text); }
+  .metric .m-val.blue  { color: var(--blue); }
+  .metric .m-val.teal  { color: var(--teal); }
+  .metric .m-val.amber { color: var(--amber); }
+
+  /* ── TABLE ── */
+  .table-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 11.5px; white-space: nowrap; min-width: 100%; }
+  thead tr.gh th {
+    padding: 7px 9px; font-size: 11px; font-weight: 600;
+    text-align: center; border-bottom: 0.5px solid var(--border);
+  }
+  .th-meta { background: var(--surface-2); color: var(--text-2); border-right: 0.5px solid var(--border); }
+  .th-g1   { background: var(--blue-bg);  color: var(--blue-dk);  }
+  .th-g2   { background: var(--teal-bg);  color: var(--teal-dk);  }
+  .th-g3   { background: var(--amber-bg); color: var(--amber-dk); }
+  .th-tot  { background: var(--gray-bg);  color: var(--gray-dk);  }
+  thead tr.ch th {
+    padding: 5px 8px; font-size: 11px; font-weight: 500;
+    color: var(--text-2); text-align: right;
+    border-bottom: 1.5px solid var(--border-md);
+  }
+  .ch-meta { background: var(--surface-2); text-align: center; border-right: 0.5px solid var(--border); }
+  .ch-g1a  { background: #EEF3FF; color: var(--blue);  border-left: 2px solid var(--blue-mid); }
+  .ch-g1   { background: #EEF3FF; color: var(--blue);  }
+  .ch-g1b  { background: #EEF3FF; color: var(--blue);  border-right: 0.5px solid #B5D4F4; }
+  .ch-g2a  { background: #E8F5F0; color: var(--teal);  border-left: 2px solid var(--teal-mid); }
+  .ch-g2   { background: #E8F5F0; color: var(--teal);  }
+  .ch-g2b  { background: #E8F5F0; color: var(--teal);  border-right: 0.5px solid #9FE1CB; }
+  .ch-g3a  { background: #FFF8DC; color: var(--amber); border-left: 2px solid var(--amber-mid); }
+  .ch-g3   { background: #FFF8DC; color: var(--amber); }
+  .ch-g3b  { background: #FFF8DC; color: var(--amber); border-right: 0.5px solid #FAC775; }
+  .ch-tot  { background: var(--gray-bg); color: var(--gray-dk); border-left: 2px solid #888780; font-weight: 600; }
+
+  @media (prefers-color-scheme: dark) {
+    .ch-g1a,.ch-g1,.ch-g1b { background: #0d2030; }
+    .ch-g2a,.ch-g2,.ch-g2b { background: #082818; }
+    .ch-g3a,.ch-g3,.ch-g3b { background: #201800; }
+  }
+
+  tbody tr { border-bottom: 0.5px solid var(--border); }
+  tbody tr:nth-child(even) { background: rgba(0,0,0,.015); }
+  tbody tr:hover { background: var(--surface-2); }
+  td {
+    padding: 3.5px 8px; text-align: right;
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--text);
+  }
+  td.td-p {
+    text-align: center; font-weight: 600; color: var(--blue);
+    background: var(--surface-2); border-right: 0.5px solid var(--border);
+    font-family: var(--font-mono);
+  }
+  td.g1g  { background: #f2f7ff; color: var(--blue); font-weight: 600; }
+  td.g1i  { background: #f2f7ff; color: var(--text-2); }
+  td.g1s  { background: #f2f7ff; color: var(--text-2); border-right: 0.5px solid #B5D4F4; }
+  td.g1sb { background: #e8f0ff; color: var(--blue); font-weight: 600; }
+  td.g1si { background: #e8f0ff; color: var(--text-2); }
+  td.g1ss { background: #e8f0ff; color: var(--text-2); border-right: 0.5px solid #B5D4F4; }
+  td.g2g  { background: #eef9f4; color: var(--teal); font-weight: 600; }
+  td.g2i  { background: #eef9f4; color: var(--text-2); }
+  td.g2s  { background: #eef9f4; color: var(--text-2); border-right: 0.5px solid #9FE1CB; }
+  td.g2sb { background: #e2f4ee; color: var(--teal); font-weight: 600; }
+  td.g2si { background: #e2f4ee; color: var(--text-2); }
+  td.g2ss { background: #e2f4ee; color: var(--text-2); border-right: 0.5px solid #9FE1CB; }
+  td.g3g  { background: #fffaee; color: var(--amber); font-weight: 600; }
+  td.g3i  { background: #fffaee; color: var(--text-2); }
+  td.g3s  { background: #fffaee; color: var(--text-2); border-right: 0.5px solid #FAC775; }
+  td.g3sb { background: #fff4d4; color: var(--amber); font-weight: 600; }
+  td.g3si { background: #fff4d4; color: var(--text-2); }
+  td.g3ss { background: #fff4d4; color: var(--text-2); border-right: 0.5px solid #FAC775; }
+  td.tot    { background: var(--gray-bg); font-weight: 600; color: var(--text); }
+  td.tot-hi { background: var(--gray-bg); font-weight: 700; color: var(--text); font-size: 12px; }
+
+  @media (prefers-color-scheme: dark) {
+    td.g1g,td.g1i,td.g1s   { background: #0e1e32; }
+    td.g1sb,td.g1si,td.g1ss { background: #0a1828; }
+    td.g2g,td.g2i,td.g2s   { background: #0a2218; }
+    td.g2sb,td.g2si,td.g2ss { background: #071a12; }
+    td.g3g,td.g3i,td.g3s   { background: #1e1600; }
+    td.g3sb,td.g3si,td.g3ss { background: #181000; }
+  }
+
+  tfoot tr { background: var(--text); }
+  tfoot td {
+    padding: 7px 8px; font-size: 11px; font-weight: 600;
+    color: var(--surface); font-family: var(--font-mono);
+    border-top: 1.5px solid var(--border-md);
+  }
+  tfoot td.ft-l { font-family: inherit; text-align: center; font-size: 12px; }
+
+  .info-note {
+    font-size: 11px; color: var(--text-2);
+    padding: 9px 12px; background: var(--surface-2);
+    border-radius: var(--radius-md); line-height: 1.7;
+  }
+
+  .hidden { display: none !important; }
+
+  .print-btn {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-2);
+    padding: 6px 14px;
+    border: 0.5px solid var(--border-md);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--surface-2); }
+
+  @media print {
+    body { background: white !important; }
+    #input-section, #result-actions, .top-nav { display: none !important; }
+    #results { display: block !important; }
+    .page { padding: 8px !important; max-width: 100% !important; }
+    .letter-head, .card, .table-card { border: 0.5px solid #bbb !important; break-inside: avoid; }
+    .metrics { display: flex !important; flex-wrap: wrap !important; }
+    table { font-size: 9pt !important; }
+    td, th { padding: 2px 5px !important; }
+    tfoot tr { background: #222 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    tfoot td { color: #fff !important; }
+    thead tr.gh th, thead tr.ch th,
+    td.g1g,td.g1i,td.g1s,td.g1sb,td.g1si,td.g1ss,
+    td.g2g,td.g2i,td.g2s,td.g2sb,td.g2si,td.g2ss,
+    td.g3g,td.g3i,td.g3s,td.g3sb,td.g3si,td.g3ss,
+    td.tot,td.tot-hi,.th-g1,.th-g2,.th-g3,.th-tot,.th-meta,
+    .ch-g1a,.ch-g1,.ch-g1b,.ch-g2a,.ch-g2,.ch-g2b,
+    .ch-g3a,.ch-g3,.ch-g3b,.ch-tot,.ch-meta,
+    .metric,.pill-blue,.pill-teal,.pill-amber,.pill-gray {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+
+  @media (max-width: 600px) {
+    .g2, .g4 { grid-template-columns: 1fr 1fr; }
+    .g3 { grid-template-columns: 1fr 1fr; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .top-nav { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-nav">
+    <div>
+      <div class="nav-bank">上 海 商 業 儲 蓄 銀 行</div>
+      <div class="nav-branch">中和分行</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="nav-title">放款本息攤還計算器</span>
+      <button class="print-btn" onclick="printDoc()">🖨️ 列印</button>
+    </div>
+  </div>
+
+  <div id="input-section">
+    <div class="card">
+      <div class="sec-title"><i class="ti ti-user"></i>客戶資料</div>
+      <div class="g2">
+        <div class="field">
+          <label>客戶姓名／公司名稱</label>
+          <input type="text" id="custName" placeholder="例：王大明">
+        </div>
+        <div class="field">
+          <label>稱謂</label>
+          <select id="custTitle">
+            <option value="先生">先生</option>
+            <option value="女士">女士</option>
+            <option value="小姐">小姐</option>
+            <option value="公司">公司（法人）</option>
+            <option value="">（不顯示稱謂）</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="sec-title" style="margin-bottom:0"><i class="ti ti-building-bank"></i>信保組數</div>
+        <div class="grp-btns">
+          <button class="grp-btn active" onclick="setGroups(1)">1 組</button>
+          <button class="grp-btn" onclick="setGroups(2)">2 組</button>
+          <button class="grp-btn" onclick="setGroups(3)">3 組</button>
+        </div>
+      </div>
+
+      <div id="g1block" class="group-block">
+        <div class="group-header">
+          <div class="group-label"><span class="badge b1">①</span>第一組</div>
+          <span class="pct-display pct-part" id="g1pct-display">信保 80%</span>
+        </div>
+        <div class="sub-label">信保擔保</div>
+        <div class="g4" style="margin-bottom:8px">
+          <div class="field"><label>金額（元）</label><input type="number" id="g1ga" value="1000000" step="1000" oninput="updatePct(1)"></div>
+          <div class="field"><label>年利率（%）</label><input type="number" id="g1gr" value="2.45" step="0.01"></div>
+          <div class="field"><label>期數（月）</label><input type="number" id="g1gn" value="36" min="1" max="360"></div>
+          <div class="field"><label>信保成數（%）</label><input type="number" id="g1gp" value="80" min="1" max="100" step="1" oninput="updatePct(1)"></div>
+        </div>
+        <div id="g1self">
+          <div class="sub-label">自行承擔</div>
+          <div class="g3">
+            <div class="field"><label>金額（元）</label><input type="number" id="g1sa" value="250000" step="1000"></div>
+            <div class="field"><label>年利率（%）</label><input type="number" id="g1sr" value="2.45" step="0.01"></div>
+            <div class="field"><label>期數（月）</label><input type="number" id="g1sn" value="36" min="1" max="360"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="g2block" class="group-block hidden">
+        <div class="group-header">
+          <div class="group-label"><span class="badge b2">②</span>第二組</div>
+          <span class="pct-display pct-part" id="g2pct-display">信保 80%</span>
+        </div>
+        <div class="sub-label">信保擔保</div>
+        <div class="g4" style="margin-bottom:8px">
+          <div class="field"><label>金額（元）</label><input type="number" id="g2ga" value="2000000" step="1000" oninput="updatePct(2)"></div>
+          <div class="field"><label>年利率（%）</label><input type="number" id="g2gr" value="2.45" step="0.01"></div>
+          <div class="field"><label>期數（月）</label><input type="number" id="g2gn" value="36" min="1" max="360"></div>
+          <div class="field"><label>信保成數（%）</label><input type="number" id="g2gp" value="80" min="1" max="100" step="1" oninput="updatePct(2)"></div>
+        </div>
+        <div id="g2self">
+          <div class="sub-label">自行承擔</div>
+          <div class="g3">
+            <div class="field"><label>金額（元）</label><input type="number" id="g2sa" value="500000" step="1000"></div>
+            <div class="field"><label>年利率（%）</label><input type="number" id="g2sr" value="2.45" step="0.01"></div>
+            <div class="field"><label>期數（月）</label><input type="number" id="g2sn" value="36" min="1" max="360"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="g3block" class="group-block hidden">
+        <div class="group-header">
+          <div class="group-label"><span class="badge b3">③</span>第三組</div>
+          <span class="pct-display pct-part" id="g3pct-display">信保 80%</span>
+        </div>
+        <div class="sub-label">信保擔保</div>
+        <div class="g4" style="margin-bottom:8px">
+          <div class="field"><label>金額（元）</label><input type="number" id="g3ga" value="1000000" step="1000" oninput="updatePct(3)"></div>
+          <div class="field"><label>年利率（%）</label><input type="number" id="g3gr" value="2.45" step="0.01"></div>
+          <div class="field"><label>期數（月）</label><input type="number" id="g3gn" value="36" min="1" max="360"></div>
+          <div class="field"><label>信保成數（%）</label><input type="number" id="g3gp" value="80" min="1" max="100" step="1" oninput="updatePct(3)"></div>
+        </div>
+        <div id="g3self">
+          <div class="sub-label">自行承擔</div>
+          <div class="g3">
+            <div class="field"><label>金額（元）</label><input type="number" id="g3sa" value="250000" step="1000"></div>
+            <div class="field"><label>年利率（%）</label><input type="number" id="g3sr" value="2.45" step="0.01"></div>
+            <div class="field"><label>期數（月）</label><input type="number" id="g3sn" value="36" min="1" max="360"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-run" onclick="calc()">
+        <i class="ti ti-calculator"></i>產生攤還表
+      </button>
+    </div>
+  </div>
+
+  <div id="results" class="hidden">
+    <div id="result-actions" style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px">
+      <button class="print-btn" onclick="printDoc()">🖨️ 列印 / 存成 PDF</button>
+      <button class="print-btn" onclick="document.getElementById(&#39;results&#39;).classList.add(&#39;hidden&#39;);document.getElementById(&#39;input-section&#39;).classList.remove(&#39;hidden&#39;)">
+        ✏️ 重新輸入
+      </button>
+    </div>
+
+    <div class="letter-head">
+      <div class="lh-bank">上 海 商 業 儲 蓄 銀 行</div>
+      <div class="lh-branch">中和分行</div>
+      <div class="lh-to" id="lh-to">致　000 先生</div>
+      <div class="lh-sub">放款本息攤還明細表</div>
+      <div class="lh-rule"></div>
+      <div class="lh-notice" id="lh-notice"></div>
+      <div class="pills" id="lh-pills"></div>
+    </div>
+
+    <div class="metrics" id="metrics"></div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+          <tfoot id="tfoot"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="info-note">
+      計算公式：每期還本金 ＝ CEILING（本金 ÷ 期數）（無條件進位，最後一期還清餘額）<br>
+      本期利息 ＝ 放款餘額 × 年利率 ÷ 12（四捨五入）　·　每月付款 ＝ 還本金 ＋ 本期利息（利息逐月遞減）
+    </div>
+  </div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('zh-TW');
+const pct = n => parseFloat(n).toFixed(1).replace(/\.0$/, '');
+let numGroups = 1;
+
+function setGroups(n) {
+  numGroups = n;
+  [1, 2, 3].forEach(i => {
+    $(`g${i}block`).classList.toggle('hidden', i > n);
+  });
+  document.querySelectorAll('.grp-btn').forEach((btn, idx) => {
+    btn.classList.toggle('active', idx + 1 === n);
+  });
+}
+
+function updatePct(g) {
+  const p = +$(`g${g}gp`).value;
+  const full = p >= 100;
+  const el = $(`g${g}pct-display`);
+  el.textContent = full ? '信保 100%（全額擔保）' : `信保 ${pct(p)}%`;
+  el.className = 'pct-display ' + (full ? 'pct-full' : 'pct-part');
+  $(`g${g}self`).classList.toggle('hidden', full);
+}
+
+function buildSched(principal, annualRate, periods) {
+  const r = annualRate / 12 / 100;
+  const fixedRepay = Math.ceil(principal / periods);
+  let bal = principal;
+  const rows = [];
+  for (let i = 1; i <= periods; i++) {
+    const interest = Math.round(bal * r);
+    const repay = i === periods ? bal : Math.min(fixedRepay, bal);
+    const newBal = Math.max(0, bal - repay);
+    rows.push({ interest, repay, balance: Math.round(newBal) });
+    bal = newBal;
+  }
+  return rows;
+}
+
+function calc() {
+  const name = $('custName').value.trim() || '000';
+  const title = $('custTitle').value;
+  const salutation = title ? `${name} ${title}` : name;
+  $('lh-to').textContent = `致　${salutation}`;
+
+  const groups = [];
+  for (let i = 1; i <= numGroups; i++) {
+    const ga = +$(`g${i}ga`).value;
+    const gr = +$(`g${i}gr`).value;
+    const gn = +$(`g${i}gn`).value;
+    const gp = +$(`g${i}gp`).value;
+    const full = gp >= 100;
+    const sa = full ? 0 : +$(`g${i}sa`).value;
+    const sr = full ? 0 : +$(`g${i}sr`).value;
+    const sn = full ? 0 : +$(`g${i}sn`).value;
+    groups.push({ ga, gr, gn, gp, full, sa, sr, sn,
+      gsched: buildSched(ga, gr, gn),
+      ssched: full ? [] : buildSched(sa, sr, sn)
+    });
+  }
+
+  const maxN = Math.max(...groups.map(g => Math.max(g.gn, g.full ? 0 : g.sn)));
+  const labels = ['①', '②', '③'];
+  const pillCls = ['pill-blue', 'pill-teal', 'pill-amber'];
+  const thCls = ['th-g1', 'th-g2', 'th-g3'];
+  const chG = [
+    ['ch-g1a', 'ch-g1', 'ch-g1b'],
+    ['ch-g2a', 'ch-g2', 'ch-g2b'],
+    ['ch-g3a', 'ch-g3', 'ch-g3b']
+  ];
+  const tdCls = [
+    ['g1g', 'g1i', 'g1s', 'g1sb', 'g1si', 'g1ss'],
+    ['g2g', 'g2i', 'g2s', 'g2sb', 'g2si', 'g2ss'],
+    ['g3g', 'g3i', 'g3s', 'g3sb', 'g3si', 'g3ss']
+  ];
+
+  const totalLoan = groups.reduce((s, g) => s + g.ga + (g.full ? 0 : g.sa), 0);
+  const totalDeductions = groups.reduce((s, g) => s + (g.full ? 2 : 4), 0);
+
+  let pillsHtml = '';
+  groups.forEach((g, i) => {
+    pillsHtml += `<div class="pill ${pillCls[i]}">
+      <div class="pl">${labels[i]} 信保 ${pct(g.gp)}%　擔保 ${fmt(g.ga)} 元</div>
+      <div class="pv">${g.full ? '全額擔保（2 筆扣款）' : `自行承擔 ${pct(100 - g.gp)}%　${fmt(g.sa)} 元　→ 4 筆`}</div>
+    </div>`;
+  });
+  pillsHtml += `<div class="pill pill-gray"><div class="pl">每月扣款總筆數</div><div class="pv">${totalDeductions} 筆</div></div>`;
+  $('lh-pills').innerHTML = pillsHtml;
+
+  let notice = `<p style="margin-bottom:.5rem">感謝　<b>${salutation}</b> 對本行的信任，茲提供本次放款之本息攤還明細如下，請惠予參閱。</p>`;
+  notice += `<p>本次貸款總金額為 <b>${fmt(totalLoan)}</b> 元，分為 <b>${numGroups}</b> 組信保額度辦理：`;
+  groups.forEach((g, i) => {
+    notice += `${labels[i]}組信保成數 <b>${pct(g.gp)}%</b>，擔保金額 <b>${fmt(g.ga)}</b> 元${g.full ? '（全額擔保）' : `，自行承擔 <b>${fmt(g.sa)}</b> 元`}；`;
+  });
+  notice += `每月共分 <b>${totalDeductions}</b> 筆扣款，請確認帳戶餘額充足。</p>`;
+  $('lh-notice').innerHTML = notice;
+
+  let metricsHtml = `<div class="metric"><div class="m-label">貸放總額</div><div class="m-val">${fmt(totalLoan)}</div></div>`;
+  let totalFirst = 0;
+  groups.forEach((g, i) => {
+    const firstG = g.gsched[0];
+    const firstS = g.full ? {repay:0,interest:0} : (g.ssched[0]||{repay:0,interest:0});
+    const firstPay = firstG.repay + firstG.interest + firstS.repay + firstS.interest;
+    totalFirst += firstPay;
+    const cls = ['blue', 'teal', 'amber'][i];
+    metricsHtml += `<div class="metric"><div class="m-label">${labels[i]} 第1期付款</div><div class="m-val ${cls}">${fmt(firstPay)}</div></div>`;
+  });
+  metricsHtml += `<div class="metric"><div class="m-label">第1期合計（最高）</div><div class="m-val amber">${fmt(totalFirst)}</div></div>`;
+  $('metrics').innerHTML = metricsHtml;
+
+  let ghRow = '<tr class="gh"><th class="th-meta" rowspan="2">期數</th>';
+  let chRow = '<tr class="ch">';
+  groups.forEach((g, i) => {
+    const span = g.full ? 3 : 6;
+    const selfPct = pct(100 - g.gp);
+    ghRow += `<th class="${thCls[i]}" colspan="${span}">${labels[i]} 信保${pct(g.gp)}%　${fmt(g.ga)} 元${g.full ? '' : `　＋　自行${selfPct}%　${fmt(g.sa)} 元`}</th>`;
+    chRow += `<th class="${chG[i][0]}">還本金</th><th class="${chG[i][1]}">利息</th><th class="${chG[i][2]}">餘額</th>`;
+    if (!g.full) chRow += `<th class="${chG[i][0]}">自行還本</th><th class="${chG[i][1]}">自行利息</th><th class="${chG[i][2]}">自行餘額</th>`;
+  });
+  ghRow += '<th class="th-tot" colspan="2">當月合計</th></tr>';
+  chRow += '<th class="ch-tot">總還本</th><th class="ch-tot">總付款</th></tr>';
+  $('thead').innerHTML = ghRow + chRow;
+
+  const totals = groups.map(() => ({ gp: 0, gi: 0, sp: 0, si: 0 }));
+  let rows = '';
+  for (let i = 0; i < maxN; i++) {
+    let row = `<tr><td class="td-p">${i + 1}</td>`;
+    let totalRepay = 0, totalPay = 0;
+    groups.forEach((g, gi) => {
+      const tc = tdCls[gi];
+      const gr = g.gsched[i] || { repay: 0, interest: 0, balance: 0 };
+      const sr = g.ssched[i] || { repay: 0, interest: 0, balance: 0 };
+      totals[gi].gp += gr.repay; totals[gi].gi += gr.interest;
+      row += `<td class="${tc[0]}">${fmt(gr.repay)}</td><td class="${tc[1]}">${fmt(gr.interest)}</td><td class="${tc[2]}">${fmt(gr.balance)}</td>`;
+      if (!g.full) {
+        totals[gi].sp += sr.repay; totals[gi].si += sr.interest;
+        row += `<td class="${tc[3]}">${fmt(sr.repay)}</td><td class="${tc[4]}">${fmt(sr.interest)}</td><td class="${tc[5]}">${fmt(sr.balance)}</td>`;
+      }
+      totalRepay += gr.repay + sr.repay;
+      totalPay += gr.repay + gr.interest + sr.repay + sr.interest;
+    });
+    row += `<td class="tot">${fmt(totalRepay)}</td><td class="tot-hi">${fmt(totalPay)}</td></tr>`;
+    rows += row;
+  }
+  $('tbody').innerHTML = rows;
+
+  let ftRow = '<tr><td class="ft-l">合計</td>';
+  groups.forEach((g, gi) => {
+    ftRow += `<td>${fmt(totals[gi].gp)}</td><td>${fmt(totals[gi].gi)}</td><td>—</td>`;
+    if (!g.full) ftRow += `<td>${fmt(totals[gi].sp)}</td><td>${fmt(totals[gi].si)}</td><td>—</td>`;
+  });
+  const grandRepay = totals.reduce((s, t) => s + t.gp + t.sp, 0);
+  const grandPay = totals.reduce((s, t) => s + t.gp + t.gi + t.sp + t.si, 0);
+  ftRow += `<td>${fmt(grandRepay)}</td><td>${fmt(grandPay)}</td></tr>`;
+  $('tfoot').innerHTML = ftRow;
+
+  $('input-section').classList.add('hidden');
+  $('results').classList.remove('hidden');
+}
+
+updatePct(1); updatePct(2); updatePct(3);
+
+function printDoc() {
+  const resultEl = document.getElementById('results');
+  if (resultEl.classList.contains('hidden')) {
+    alert('請先按「產生攤還表」後再列印。');
+    return;
+  }
+  window.print();
+}
+</script>
+
+
+</body></html>
